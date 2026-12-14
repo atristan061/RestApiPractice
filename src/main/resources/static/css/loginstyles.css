@@ -1,0 +1,88 @@
+html, body {
+    margin: 0;
+    min-height: 100%;
+}
+
+
+body {
+    display:flex ;
+flex-direction: column;
+background-color: #ffcc4a;
+    min-height: 100vh;
+background-image: url("https://images.unsplash.com/photo-1470813740244-df37b8c1edcb?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8ZXRoZXJlYWwlMjBiYWNrZ3JvdW5kfGVufDB8fDB8fHww")
+
+}
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+
+    align-items: center;
+}
+
+.login-container {
+   width: 350px;
+    padding: 32px;
+    background-color: white;
+    border: 5px solid black ;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+
+}
+.form-row1 {
+    display: flex;
+    flex-direction: column;
+
+}
+.form-row button{
+    font-weight: bold;
+}
+.form-row a {
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+
+}
+.login-form {
+    width: 100%;
+    display:flex ;
+    flex-direction: column;
+justify-content: center;
+    align-items: center;
+    gap: 16px;
+    /*justify-content: center;*/
+    /*align-items: center;*/
+    /*font-size: x-large;*/
+    /*align-self: center;*/
+
+
+
+}
+.button-row {
+
+    flex-direction: row;
+    justify-content: center;
+gap: 8px;
+}
+.button-row a {
+    text-decoration: none;
+    color: black;
+
+}
+
+
+.gen-footer {
+    text-align: center;
+    background-color: #2081C3;
+    font-family: "Droid Serif";
+    width: 100%;
+    font-size: 10px;
+}
+section .loginError {
+    font-size: 12px;
+    color: red;
+}

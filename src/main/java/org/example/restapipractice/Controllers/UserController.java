@@ -1,5 +1,7 @@
 package org.example.restapipractice.Controllers;
 
+import org.example.restapipractice.DTO.CreateUserRequest;
+import org.example.restapipractice.DTO.UserResponse;
 import org.example.restapipractice.Entity.User;
 import org.example.restapipractice.Service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,6 +22,10 @@ public class UserController {
     }
 
 
+    @GetMapping("/{userId}")
+    public UserResponse getUser(@PathVariable Long userId) {
+        return userService.getUser(userId);
+    }
 
 //    public ResponseEntity<UserDTO> createUser(
 //            @RequestBody CreateUserRequest request) {
@@ -27,8 +33,8 @@ public class UserController {
 //    }
 
     @PostMapping
-    public User createUser(@RequestBody User user) {
-        return userService.createUser(user);
+    public UserResponse createUser(@RequestBody CreateUserRequest request) {
+        return userService.createUser(request);
     }
 
     @GetMapping
@@ -36,8 +42,8 @@ public class UserController {
         return userService.getUsers();
     }
 
-    @GetMapping("/users/{id}")
-    public User findUserById (Long id) {
-        return userService.findUserById(id);
-    }
+//    @GetMapping("/users/{id}")
+//    public User findUserById (Long id) {
+//        return userService.findUserById(id);
+//    }
 }

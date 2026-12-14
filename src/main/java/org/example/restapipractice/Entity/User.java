@@ -5,6 +5,7 @@ import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.example.restapipractice.Controllers.AccountType;
 
 import java.util.List;
 
@@ -25,10 +26,15 @@ public class User {
     @Column(name = "emailAddress")
     private String emailAddress;
 
+    @Column(nullable = false)
+    private String password;
 
     @JsonIgnore
     @OneToMany(mappedBy = "user")
     private List<Task> tasks;
 
+
+    @Enumerated(EnumType.STRING)
+    private AccountType role;
 
 }

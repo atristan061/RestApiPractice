@@ -1,0 +1,75 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" th:href="@{/css/dash.css}"/>
+    <title>TaskKeep - Dashboard</title>
+</head>
+<body>
+<section class="header">
+    <h1> Log your schedule for the day and leave the rest to us!</h1>
+
+</section>
+
+
+<main class="dashboard">
+    <section class="task-creation">
+        <!--        <h2>Welcome, <span th:text="${displayName}"></span>!</h2>-->
+        <h2>Create a task</h2>
+
+        <form th:action="@{/tasks}" method="post" class="task-form"
+              th:object="${createTaskRequest}">
+            <div class="form-field">
+                <label for="name">Task name: </label>
+                <input type="text" name="name" id="name" th:field="*{name}"
+                       placeholder="Enter name of task" required>
+            </div>
+            <div class="form-field">
+                <label for="dueDate">Due date: </label>
+                <input type="date" name="dueDate" th:field="*{dueDate}"
+                       id="dueDate" required>
+            </div>
+
+            <div>
+                <label for="task">Enter task here</label>
+                <textarea id="task" th:field="*{description}"
+                          rows="6" cols="50" placeholder="Enter errand description" required>
+
+                </textarea>
+            </div>
+            <button type="submit">Submit task</button>
+
+        </form>
+
+
+    </section>
+
+    <section class="task-list">
+        <h3> Here are your saved tasks: </h3>
+        <article class="task" th:each="task : ${tasks}">
+            <h3 th:text="${task.name}"></h3>
+            <p th:text="${task.description}"></p>
+            <p th:text="${task.dueDate}"></p>
+        </article>
+    </section>
+
+</main>
+<nav class="nav-link">
+    <div th:if="${isGuest}">
+        <a th:href="@{/register}">Create an account</a>
+    </div>
+    <div th:unless="${isGuest}">
+        <form class="signout" th:action="@{/logout}" method="POST">
+            <button type="submit">Sign out</button>
+
+        </form>
+    </div>
+</nav>
+
+<footer>
+    Andrew A Tristan
+</footer>
+
+</body>
+</html>

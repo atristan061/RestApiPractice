@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link
+            rel="stylesheet"
+            href="../static/css/styles.css"
+            th:href="@{/css/styles.css}">
+
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
+
+    <title>Create and complete your errands!</title>
+</head>
+
+<body>
+
+<!--    <img class ="logo" th:src="@{/images/tasklogo.png}" alt="logo"/>-->
+   <section class="blk">
+    <span>Create and check off your tasks here!</span>
+
+    <nav class="nav-links">
+    <a class="login" th:href="@{/login}">Log in</a>
+
+        <form th:action="@{/guest}" method="post" class="guest">
+            <input type="submit" value="Continue as guest">
+        </form>
+
+<!--    <a class="guest" th:href="">Continue As Guest</a>-->
+
+    <a class="signup" th:href="@{/register}">Sign Up</a>
+
+    </nav>
+</section>
+
+
+<footer class="gen-footer">
+    <div>
+        <h1>All rights reserved</h1>
+    </div>
+</footer>
+</body>
+</html>

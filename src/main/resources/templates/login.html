@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link
+            rel="stylesheet"
+            href="../static/css/styles.css"
+            th:href="@{/css/loginstyles.css}">
+
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"/>
+
+    <title>Create and complete your errands!</title>
+</head>
+
+<body>
+<main>
+<section class="login-container">
+    <h1>Login Form</h1>
+
+    <div p th:text="${message}"></div>
+    <form class="login-form" th:action="@{/login}" method="post">
+        <div class="form-row1">
+            <label for="email">Email address: </label>
+            <input type="email"
+                   name="emailAddress"
+                   id="email"
+                   placeholder="Email address"
+                   required/>
+        </div>
+        <div class='form-row1'>
+            <!--        <div class="form-row">-->
+            <label for="password">Password: </label>
+            <input type="password" name="password"
+                   id="password"
+                   placeholder="Password"
+                   required/>
+        </div>
+        <div class="form-row">
+            <button type="submit">Login</button>
+            <button><a th:href="@{/}">Cancel</a></button>
+        </div>
+    </form>
+    <p class="loginError"
+       th:if="${loginError}"
+       th:text="${loginError}"></p>
+</section>
+</main>
+
+<footer class="gen-footer">
+    <div>
+        <h1>All rights reserved</h1>
+    </div>
+</footer>
+</body>
+</html>

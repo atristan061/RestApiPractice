@@ -39,11 +39,7 @@ public class Task {
     @JoinColumn(name = "user_id")
     public User user;
 
-    //private List<Task> tasks = new ArrayList<>();
-//
-//    public void addTask (Task task) {
-//        this.tasks.add(task);
-//    }
+    private String guestId;
 
 
     }

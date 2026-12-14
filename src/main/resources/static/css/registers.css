@@ -1,0 +1,73 @@
+.register-form{
+   display: flex;
+    flex-direction: column;
+    /*text-align: center;*/
+    /*vertical-align: center;*/
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    border: 3px solid cornflowerblue;
+    gap: 10px;
+}
+html,
+body {
+    min-height: 100%;
+    margin: 0;
+}
+body {
+    background-color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+background-image: url("https://images.unsplash.com/photo-1623111535640-20f904f9928d?q=80&w=764&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+}
+main {
+    flex: 1;
+    display: flex;
+    /*flex-direction: column;*/
+    align-items: center;
+    justify-content: center;
+}
+footer {
+    background-color: bisque;
+    text-align: center;
+
+    /*margin-top: auto;*/
+    width: 100%;
+    font-size: 10px;
+}
+.actions {
+    text-align: center;
+    font-weight: bold;
+
+}
+.return:hover {
+    cursor: pointer;
+}
+.actions button {
+text-decoration: none;
+    color: black;
+
+}
+
+.button {
+    display: inline-block;
+    padding: 2% 5px;
+    background: #f3f3f3;
+    border: 1px solid #888;
+    border-radius: 3px;
+    text-decoration: none;
+    color: black;
+    text-align: center;
+    font-size: 14px;
+
+}
+.button:hover {
+    background: #d1d3d7;
+}
+.return {
+    font-weight: bold;
+}
+
+
+

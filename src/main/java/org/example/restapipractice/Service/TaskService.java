@@ -1,5 +1,7 @@
 package org.example.restapipractice.Service;
 
+import org.example.restapipractice.CustomException.TaskNotFoundException;
+import org.example.restapipractice.CustomException.UserNotFoundException;
 import org.example.restapipractice.DTO.CreateTaskRequest;
 import org.example.restapipractice.DTO.TaskResponse;
 import org.example.restapipractice.DTO.UpdateTaskRequest;
@@ -10,10 +12,8 @@ import org.example.restapipractice.Repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
-import java.util.stream.Collectors;
 
 @Service
 public class TaskService {
@@ -23,82 +23,107 @@ public class TaskService {
     private final UserRepository userRepository;
 
     @Autowired
-    public TaskService (TaskRepository taskRepository, UserRepository userRepository) {
+    public TaskService(TaskRepository taskRepository, UserRepository userRepository) {
         this.taskRepository = taskRepository;
         this.userRepository = userRepository;
     }
 
+    private TaskResponse toTaskResponse(Task task) {
+        return new TaskResponse(
+                task.getName(), task.getDescription(), task.getDueDate(),
+                task.isCompleted(), task.getUser().getId(),
+                task.getId()
+        );
+    }
 
-    public List<Task> getAllTasks() {
+    public List<TaskResponse> findAllByUser(Long userId) {
+        if (!userRepository.existsById(userId))
+            throw new UserNotFoundException(userId);
 
 
-        return taskRepository.findAll().stream()
-                .collect(Collectors.toList());
+        List<Task> tasks = taskRepository.findAllByUser_Id(userId);
+
+        List<TaskResponse> responses = new ArrayList<>();
+
+
+        for (Task task: tasks) {
+            TaskResponse response = toTaskResponse(task);
+            responses.add(response);
+            System.out.println("Hello from for each in taskService.findAllByUser");
+
+        }
+        System.out.println("List" + responses);
+        return responses;
+
     }
 
     // For a GET request, client does NOT usually send a request DTO
-    public TaskResponse getTaskById (Long id) {
+    public TaskResponse getTaskById(Long id) {
         Task task = taskRepository.findById(id)
                 .orElseThrow();
 
 
-
-        return new TaskResponse(task.getName(),
-                task.getDescription(), task.getDueDate(),
-                task.isCompleted(), task.getId());
+        return toTaskResponse(task);
     }
 
 
-    public TaskResponse createTask(CreateTaskRequest taskRequest) {
-       User user = userRepository.findById(taskRequest.userId())
-               .orElseThrow();
-       Task task = new Task();
-       task.setName(taskRequest.name());
-       task.setDescription(taskRequest.description());
-       task.setDueDate(taskRequest.dueDate());
-       task.setCompleted(false);
-       task.setUser(user);
+    public TaskResponse createTask(CreateTaskRequest taskRequest, Long userId) {
+        User user = userRepository.findById(userId)
+                .orElseThrow();
+        Task task = new Task();
 
-       Task taskSaved = taskRepository.save(task);
-       return new TaskResponse(taskSaved.getName(), taskSaved.getDescription(),
-               taskSaved.getDueDate(), taskSaved.isCompleted(),
-               taskSaved.getUser().getId());
-    }
-
-    public List<Task> findAllByUser(User user) {
-
-        return taskRepository.findAllByUser(user);
-    }
-
-    public Task findTaskByUser(Long userId) {
-        return taskRepository.findTaskByUser(userId);
-    }
-
-    public Task createTaskPerUser(Long userId, Task task) {
-        Optional<User> user = userRepository.findById(userId);
-
-        if (user.isPresent()) {
-            User taskuser = user.get();
-            task.setUser(taskuser);
-
-        } else
-            System.out.println("Cannot find user");
+        task.setName(taskRequest.name());
+        task.setDescription(taskRequest.description());
+        task.setDueDate(taskRequest.dueDate());
         task.setCompleted(false);
-        task.setCreatedAt(LocalDateTime.now());
+        task.setUser(user);
 
+        Task taskSaved = taskRepository.save(task);
+        return toTaskResponse(taskSaved);
 
-        return taskRepository.save(task);
     }
 
-    public TaskResponse updateTask(UpdateTaskRequest updateTaskRequest, Long userId) {
-        Task task = taskRepository.findTaskByUser(userId);
+
+
+    public TaskResponse findTaskByUser(Long userId) {
+        Task task = taskRepository.findTaskByUser_Id(userId);
+        System.out.println("task stats" + task.toString());
+
+        return toTaskResponse(task);
+
+    }
+
+    public TaskResponse createTaskPerUser(Long userId, CreateTaskRequest taskRequest) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new UserNotFoundException(userId));
+
+
+        Task task = new Task();
+        task.setDescription(taskRequest.description());
+        task.setDueDate(taskRequest.dueDate());
+        task.setUser(user);
+        task.setCompleted(false);
+        task.setName(task.getName());
+
+
+        Task savedTask = taskRepository.save(task);
+
+        return toTaskResponse(savedTask);
+    }
+
+    public TaskResponse updateTask(UpdateTaskRequest updateTaskRequest, Long userId, Long taskId) {
+        Task task = taskRepository.findById(taskId)
+                .orElseThrow(() -> new TaskNotFoundException(taskId));
+
+        User user = userRepository.findUserById(userId);
+
         task.setDueDate(updateTaskRequest.dueDate());
         task.setName(updateTaskRequest.name());
         task.setDescription(updateTaskRequest.description());
         task.setCompleted(updateTaskRequest.completed());
-        taskRepository.save(task);
-        return new TaskResponse(task.getName(), task.getDescription(),
-                task.getDueDate(), task.isCompleted(), task.getId());
+        Task savedTask = taskRepository.save(task);
+
+        return toTaskResponse(savedTask);
 
     }
 }
