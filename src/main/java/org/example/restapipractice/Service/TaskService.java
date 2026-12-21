@@ -57,13 +57,19 @@ public class TaskService {
 
     }
 
-    // For a GET request, client does NOT usually send a request DTO
-    public TaskResponse getTaskById(Long id) {
-        Task task = taskRepository.findById(id)
+    public TaskResponse getTaskById(Long taskId) {
+        Task task = taskRepository.findById(taskId)
                 .orElseThrow();
+        return toTaskResponse(task);
+    }
 
+    // For a GET request, client does NOT usually send a request DTO
+    public TaskResponse getTaskById(Long userId, Long taskId) {
+        Task task = taskRepository.findByUserIdAndId(userId, taskId);
 
         return toTaskResponse(task);
+
+
     }
 
 

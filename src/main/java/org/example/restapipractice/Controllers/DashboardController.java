@@ -49,15 +49,17 @@ public class DashboardController {
             }
             else if (displayName != null) {
                 Long userId = (Long) sesh.getAttribute("userId");
+//                List<TaskResponse> response = taskService.findAllByUser(userId);
 
                 model.addAttribute("tasks", taskService.findAllByUser((userId)));
                 model.addAttribute("displayName", displayName);
                 model.addAttribute("isGuest", false);
+
                 } else
                     return "redirect:/";
 
-//                model.addAttribute("createTaskRequest", new CreateTaskRequest(
-//                        null, null, null));
+
+
 
         return "dashboard";
     }

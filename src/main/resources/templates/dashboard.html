@@ -51,8 +51,14 @@
             <h3 th:text="${task.name}"></h3>
             <p th:text="${task.description}"></p>
             <p th:text="${task.dueDate}"></p>
+            <p th:text="${task.completed}"></p>
+            <form th:action="@{/tasks/users/15/tasks/8/edit}" method="get">
+                <button>Edit task</button>
+            </form>
         </article>
     </section>
+
+
 
 </main>
 <nav class="nav-link">

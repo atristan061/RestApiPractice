@@ -1,0 +1,91 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Edit</title>-->
+<!--</head>-->
+<!--<body>-->
+
+<!--</body>-->
+<!--</html>-->
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Task</title>
+    <link rel="stylesheet" th:href="@{/css/edit-task.css}">
+</head>
+<body>
+
+<header class="navbar">
+    <span class="brand">Task<span>App</span></span>
+    <a th:href="@{/dashboard}">Dashboard</a>
+</header>
+
+<main class="container">
+
+    <section class="edit-card">
+
+        <div class="card-header">
+            <span class="eyebrow">TASK MANAGEMENT</span>
+            <h1>Edit task</h1>
+            <p>Update your task details and track your progress.</p>
+        </div>
+
+        <form th:object="${task}">
+
+            <div class="form-group">
+                <label for="name">Task name</label>
+                <input type="text"
+                       id="name"
+                       th:field="*{name}"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description"
+                          th:field="*{description}"
+                          rows="5"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="dueDate">Due date</label>
+                <input type="date"
+                       id="dueDate"
+                       th:field="*{dueDate}">
+            </div>
+
+            <div class="status-box">
+                <div>
+                    <label for="completed">Task completed</label>
+                    <p>Mark this task as finished.</p>
+                </div>
+
+                <input type="checkbox"
+                       id="completed"
+                       th:field="*{completed}">
+            </div>
+
+            <div class="form-actions">
+                <a class="btn-cancel"
+                   th:href="@{/dashboard}">Cancel</a>
+
+                <button class="btn-save" type="button">
+                    Save changes
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+    <footer>
+        TaskApp &middot; Stay organized, stay productive.
+    </footer>
+
+</main>
+
+</body>
+</html>

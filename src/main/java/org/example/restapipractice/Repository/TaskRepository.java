@@ -13,6 +13,8 @@ import java.util.List;
 public interface TaskRepository extends JpaRepository<@NonNull Task, @NonNull Long> {
     List<Task> findAllByUser_Id(Long userId);
     Task findTaskByUser_Id(Long userId);
+    Task findByUserIdAndId(Long userId, Long id);
+
 
 
     Long user(User user);

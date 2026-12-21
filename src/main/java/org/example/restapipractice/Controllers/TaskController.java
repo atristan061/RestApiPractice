@@ -9,6 +9,7 @@ import org.example.restapipractice.Service.TaskService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
@@ -94,6 +95,21 @@ public class TaskController {
         return ResponseEntity.ok(taskService.updateTask(updateTaskRequest, userId, taskId));
     }
 
+
+    @GetMapping("/users/{userId}/tasks/{taskId}/edit")
+    public String showEditForm(
+            @PathVariable Long userId,
+            @PathVariable Long taskId,
+            Model model) {
+
+        TaskResponse task = taskService.getTaskById(userId, taskId);
+
+        model.addAttribute("task", task);
+//        model.addAttribute("taskId", task.taskId());
+        model.addAttribute("userId", task.userId());
+
+        return "edit-task";
+    }
 }
 
 
