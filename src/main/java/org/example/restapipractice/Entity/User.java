@@ -37,4 +37,15 @@ public class User {
     @Enumerated(EnumType.STRING)
     private AccountType role;
 
+    @Override
+    public String toString() {
+        return "User{" +
+                "id=" + id +
+                ", userName='" + userName + '\'' +
+                ", emailAddress='" + emailAddress + '\'' +
+                ", password='" + password + '\'' +
+                ", tasks=" + tasks +
+                ", role=" + role +
+                '}';
+    }
 }

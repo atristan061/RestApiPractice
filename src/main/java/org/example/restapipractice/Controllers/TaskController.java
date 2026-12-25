@@ -7,12 +7,14 @@ import org.example.restapipractice.DTO.UpdateTaskRequest;
 import org.example.restapipractice.Repository.TaskRepository;
 import org.example.restapipractice.Service.TaskService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -87,12 +89,16 @@ public class TaskController {
     }
 
 
+
     @PatchMapping("/users/{userId}/tasks/{taskId}")
     public ResponseEntity<TaskResponse> updateTask(
-            @RequestBody UpdateTaskRequest updateTaskRequest, @PathVariable Long userId,
+            @ModelAttribute UpdateTaskRequest updateTaskRequest, @PathVariable Long userId,
             @PathVariable Long taskId) {
-        //TaskResponse taskResponse = taskService.updateTask(updateTaskRequest, userId);
-        return ResponseEntity.ok(taskService.updateTask(updateTaskRequest, userId, taskId));
+        TaskResponse taskResponse = taskService.updateTask(updateTaskRequest, userId, taskId);
+
+        return ResponseEntity.status(HttpStatus.SEE_OTHER)
+                .location(URI.create("/dashboard"))
+                        .build();
     }
 
 
@@ -102,11 +108,18 @@ public class TaskController {
             @PathVariable Long taskId,
             Model model) {
 
+        String formAction = (userId != null && taskId != null)
+                ? "/tasks/" + userId + "/tasks/" + taskId
+                : "/dashboard";
         TaskResponse task = taskService.getTaskById(userId, taskId);
 
+
         model.addAttribute("task", task);
-//        model.addAttribute("taskId", task.taskId());
-        model.addAttribute("userId", task.userId());
+        model.addAttribute("taskId", taskId);
+
+        model.addAttribute("userId", userId);
+
+        model.addAttribute("formAction", formAction);
 
         return "edit-task";
     }

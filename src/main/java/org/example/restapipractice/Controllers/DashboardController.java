@@ -2,6 +2,7 @@ package org.example.restapipractice.Controllers;
 
 import jakarta.servlet.http.HttpSession;
 import org.example.restapipractice.DTO.CreateTaskRequest;
+import org.example.restapipractice.DTO.TaskResponse;
 import org.example.restapipractice.Service.TaskService;
 import org.example.restapipractice.Service.UserService;
 import org.springframework.stereotype.Controller;
@@ -49,11 +50,14 @@ public class DashboardController {
             }
             else if (displayName != null) {
                 Long userId = (Long) sesh.getAttribute("userId");
-//                List<TaskResponse> response = taskService.findAllByUser(userId);
+                TaskResponse task = taskService.findTaskByUser(userId);
+
 
                 model.addAttribute("tasks", taskService.findAllByUser((userId)));
                 model.addAttribute("displayName", displayName);
                 model.addAttribute("isGuest", false);
+                model.addAttribute("userId", task.userId());
+                model.addAttribute("taskId", task.taskId());
 
                 } else
                     return "redirect:/";

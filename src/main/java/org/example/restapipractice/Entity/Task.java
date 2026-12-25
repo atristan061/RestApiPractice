@@ -41,7 +41,19 @@ public class Task {
 
     private String guestId;
 
+    @Override
+    public String toString() {
+        return "Task{" +
+                "id=" + id +
+                ", name='" + name + '\'' +
+                ", description='" + description + '\'' +
+                ", completed=" + completed +
+                ", createdAt=" + createdAt +
+                ", dueDate='" + dueDate + '\'' +
 
+                ", guestId='" + guestId + '\'' +
+                '}';
     }
+}
 
 

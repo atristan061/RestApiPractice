@@ -1,0 +1,232 @@
+:root {
+    --background: #0f1117;
+    --surface: #191d27;
+    --input: #11151e;
+    --border: #303747;
+    --text: #e8ecf4;
+    --muted: #929bad;
+    --accent: #6384ff;
+    --accent-hover: #4d6ee8;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    color-scheme: dark;
+}
+
+/* Navigation */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.brand span {
+    color: var(--accent);
+}
+
+.navbar a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.navbar a:hover {
+    color: var(--text);
+}
+
+/* Main layout */
+
+.container {
+    width: min(100% - 32px, 600px);
+    margin: 60px auto;
+}
+
+.edit-card {
+    padding: 36px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* Card heading */
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+h1 {
+    margin: 12px 0 8px;
+    font-size: 30px;
+    letter-spacing: -1px;
+}
+
+.card-header {
+    margin-bottom: 32px;
+}
+
+.card-header p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Form fields */
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="date"],
+textarea {
+    width: 100%;
+    padding: 13px 15px;
+    background: var(--input);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font: inherit;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(99, 132, 255, 0.12);
+}
+
+/* Completion status */
+
+.status-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px;
+    background: var(--input);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.status-box label {
+    margin: 0;
+}
+
+.status-box p {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+/* Buttons */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+}
+
+.btn-save,
+.btn-cancel {
+    padding: 12px 20px;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-save {
+    border: 1px solid transparent;
+    background: var(--accent);
+    color: #0f1117;
+}
+
+.btn-save:hover {
+    background: var(--accent-hover);
+}
+
+.btn-cancel {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+}
+
+.btn-cancel:hover {
+    background: var(--border);
+    color: var(--text);
+}
+
+/* Footer */
+
+footer {
+    margin-top: 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Smaller screens */
+
+@media (max-width: 480px) {
+    .container {
+        margin: 25px auto;
+    }
+
+    .edit-card {
+        padding: 24px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+}
