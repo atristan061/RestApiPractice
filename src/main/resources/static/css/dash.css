@@ -65,7 +65,17 @@ footer {
     overflow-y: auto;
 
 }
+hr {
+color: black
+}
 .task {
     gap: 20px;
     background-color: #888888;
+
+}
+
+.edit-btn {
+display:grid
+place-items: center;
+
 }

@@ -51,15 +51,16 @@
             <h3 th:text="${task.name}"></h3>
             <p th:text="${task.description}"></p>
             <p th:text="${task.dueDate}"></p>
+            Completed:
             <p th:text="${task.completed}"></p>
-            <p th:text="${task.taskId}"></p>
-            <p th:text="${task.userId}"></p>
+
 
             <!--        <form th:action="${userId != null and taskId != null} ? @{/tasks/users/{userId}/tasks/{taskId}/edit(userId=${task.userId}, taskId=${task.Id})}:@{/dashboard}" method="GET">-->
-            <form th:action="@{/tasks/users/{userId}/tasks/{taskId}/edit(userId=${task.userId}, taskId=${task.taskId})}" method="GET">
-                <button type="submit">Edit task</button>
+            <form th:action="@{/tasks/users/{userId}/tasks/{taskId}/edit(userId=${task.userId}, taskId=${task.taskId})}" method="GET" >
+                <button type="submit" class="edit-btn">Edit task</button>
             </form>
             <a th:href="@{/users/{userId}(userId=${task.userId})}">View user</a>
+            <hr />
         </article>
 
 

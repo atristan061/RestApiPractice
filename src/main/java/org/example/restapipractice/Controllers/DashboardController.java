@@ -50,14 +50,19 @@ public class DashboardController {
             }
             else if (displayName != null) {
                 Long userId = (Long) sesh.getAttribute("userId");
-                TaskResponse task = taskService.findTaskByUser(userId);
-
+//                TaskResponse task = taskService.findTaskByUser(userId);
+                List<TaskResponse> tasks = taskService.findAllByUser(userId);
 
                 model.addAttribute("tasks", taskService.findAllByUser((userId)));
                 model.addAttribute("displayName", displayName);
                 model.addAttribute("isGuest", false);
-                model.addAttribute("userId", task.userId());
-                model.addAttribute("taskId", task.taskId());
+
+                for(TaskResponse task: tasks) {
+                   model.addAttribute("taskId", task.taskId());
+
+                }
+                model.addAttribute("userId", userId);
+//                model.addAttribute("taskId", task.taskId());
 
                 } else
                     return "redirect:/";

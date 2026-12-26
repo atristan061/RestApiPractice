@@ -23,7 +23,7 @@ public class User {
     @Column(name = "userName")
     private String userName;
 
-    @Column(name = "emailAddress")
+    @Column(name = "emailAddress", unique=true)
     private String emailAddress;
 
     @Column(nullable = false)
